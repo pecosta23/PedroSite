@@ -90,6 +90,23 @@ h1 em{font-style:italic}
 .chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .metric{display:inline-block;font-family:"Instrument Serif",Georgia,serif;font-size:22px;margin-bottom:4px}
 
+
+/* work projects */
+.job-proj{padding-block:clamp(40px,6vw,80px) 0}
+.job-proj h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1}
+.job-proj>p{color:var(--mute);margin-top:10px;max-width:62ch}
+.wp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.wp article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.wp article.lead{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wp article.lead .tag,.wp article.lead p{color:#c9c5bd}
+.wp .tag{font-size:13px;color:var(--mute)}
+.wp h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05;margin:6px 0 10px}
+.wp p{font-size:15px;color:var(--mute)}
+.ipa{display:grid;gap:8px;margin-top:14px}
+@media (min-width:960px){.wp{grid-template-columns:repeat(3,minmax(0,1fr))}.wp .lead{grid-column:span 2}}
+.ipa div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;color:#e8e4dc}
+.ipa b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1;color:var(--tomato)}
+
 /* notes */
 .notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(48px,7vw,96px)}
 .notes h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1;margin-bottom:20px}
@@ -145,7 +162,7 @@ footer ul a:hover{text-decoration:underline}
   <nav>
     <a class="logo" href="#">Pedro Costa<sup>°</sup></a>
     <div class="pill">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#at-work">At Acreditar</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
     <a class="btn dark" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
   </nav>
@@ -153,7 +170,7 @@ footer ul a:hover{text-decoration:underline}
   <section class="hero">
     <div>
       <h1>Models that leave<br><em>the notebook.</em></h1>
-      <p class="lede">I'm Pedro, an AI/ML engineer in São Paulo. I build credit models, LLM agents wired to MCP servers, and the APIs that put both in production.</p>
+      <p class="lede">I'm Pedro, an AI/ML engineer in São Paulo. At a receivables fund I build collection models, sales agents and credit-risk data pipelines, plus the APIs that put them in production.</p>
       <div class="ctas">
         <a class="btn dark" href="#work">Browse the work ↓</a>
         <a class="btn ghost" href="https://github.com/pecosta23" target="_blank" rel="noopener">GitHub</a>
@@ -179,10 +196,48 @@ footer ul a:hover{text-decoration:underline}
     <article class="booklet" id="booklet" aria-live="polite"></article>
   </section>
 
+
+  <section class="wrap job-proj" id="at-work">
+    <h2>On the job at Acreditar</h2>
+    <p>Production work for a receivables fund (FIDC). The code is private; this is what each system does.</p>
+    <div class="wp">
+      <article class="lead">
+        <span class="tag">AI prospecting platform · Gemini</span>
+        <h3>IPA: Information, Planning, Action</h3>
+        <p>Helps the sales team go from a company name to a conversation.</p>
+        <div class="ipa">
+          <div><b>I</b><span>Information: Receita Federal registry, partners, recent news, Lusha and more, merged into one company page.</span></div>
+          <div><b>P</b><span>Planning: a SPIN-selling agent reads that page and works with each rep on Situation, Problem, Implication and Need-payoff.</span></div>
+          <div><b>A</b><span>Action: reach the partners and decision-makers and bring the client in.</span></div>
+        </div>
+      </article>
+      <article>
+        <span class="tag">Machine learning · daily</span>
+        <h3>Who to collect today</h3>
+        <p>Ranks yesterday's overdue receivables into today's collection queue. Days past due, payment history and other signals are normalized with MinMaxScaler and weighted with the business team.</p>
+      </article>
+      <article>
+        <span class="tag">Large-scale data · in progress</span>
+        <h3>Judicial recovery radar</h3>
+        <p>A large multi-source dataset, public and paid, to spot companies heading into judicial recovery (RJ) or distress early enough to turn it into an opportunity.</p>
+      </article>
+      <article>
+        <span class="tag">LLM agents · MCP</span>
+        <h3>Enterprise assistant</h3>
+        <p>One conversational interface over 20+ MCP servers: Google Workspace, Slack, internal systems and knowledge bases.</p>
+      </article>
+      <article>
+        <span class="tag">AI reports · onboarding</span>
+        <h3>Customer pre-analysis</h3>
+        <p>Collects JusBrasil, Escavador, Receita Federal, Google Maps imagery and public records, and has AI draft the pre-analysis report.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="wrap notes" id="experience">
     <div>
       <h2>Liner notes</h2>
-      <div class="job"><time>2026 – now</time><div><b>AI Developer · Acreditar FIDC</b><p>ML models for credit analysis and collection prioritization, an enterprise assistant connected to 20+ MCP servers, and an AI platform that compiles public data into customer pre-analysis reports.</p></div></div>
+      <div class="job"><time>2026 – now</time><div><b>AI Developer · Acreditar FIDC</b><p>Collection prioritization model, the IPA prospecting platform with a SPIN-selling agent, a judicial-recovery risk dataset, an enterprise assistant over 20+ MCP servers and AI customer pre-analysis.</p></div></div>
       <div class="job"><time>2025 – 2026</time><div><b>Junior Consultant · KPMG Brazil</b><p>Automation and backend architecture for Santander, Bradesco, Azul and Scania; AI-driven pipelines and optimization research.</p></div></div>
       <div class="job"><time>2024 – 2025</time><div><b>RPA Developer · Automate Brasil</b><p>Python automation for high-volume corporate processes, with ML models inside business workflows. Started as an intern in 2024.</p></div></div>
       <div class="job"><time>2023 – 2024</time><div><b>IT Support Intern · Auricchio Metais</b><p>Infrastructure, hardware and network support.</p></div></div>
